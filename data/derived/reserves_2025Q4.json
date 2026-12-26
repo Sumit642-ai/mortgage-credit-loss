@@ -1,0 +1,32 @@
+{
+ "asof": "2025Q4",
+ "loans": 329904,
+ "upb": 77622968229.73,
+ "cecl_undiscounted": 104057871.12525271,
+ "cecl_coverage": 0.0013405551668326696,
+ "cecl_discounted": 89302941.24262433,
+ "loss_first_12m": 29084635.4375,
+ "loss_first_5y": 91710322.13476562,
+ "lifetime_pd": 0.059409171632411384,
+ "pd_12m": 0.008297212572298871,
+ "cecl_by_scenario": {
+  "base": 104057871.12525271,
+  "upside": 66544465.464464836,
+  "downside": 362999532.347812
+ },
+ "ifrs9_reserve": 50997996.73033359,
+ "ifrs9_coverage": 0.0006524404932589281,
+ "ifrs9_performing_reserve": 31602717.915652182,
+ "ifrs9_stage2_30dpd": 3383,
+ "ifrs9_stage2_ratio_only": 0,
+ "cured_loans_outside_scope": 12353,
+ "cured_upb": 2416074741.97,
+ "weights": {
+  "base": 0.6,
+  "upside": 0.2,
+  "downside": 0.2
+ },
+ "sicr_ratio": 2.5,
+ "lgd_train_defaults": 60773,
+ "pd_train_loan_quarters": 23100885
+}

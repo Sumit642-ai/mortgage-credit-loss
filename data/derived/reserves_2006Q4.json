@@ -1,0 +1,32 @@
+{
+ "asof": "2006Q4",
+ "loans": 188307,
+ "upb": 26681234799.960003,
+ "cecl_undiscounted": 19500121.072918817,
+ "cecl_coverage": 0.0007308552703470849,
+ "cecl_discounted": 16413971.956270726,
+ "loss_first_12m": 4692955.53125,
+ "loss_first_5y": 16431119.08984375,
+ "lifetime_pd": 0.08365418780930298,
+ "pd_12m": 0.006701391950801742,
+ "cecl_by_scenario": {
+  "base": 19500121.072918817,
+  "upside": 11382136.667877017,
+  "downside": 70135172.41132914
+ },
+ "ifrs9_reserve": 7729269.881232741,
+ "ifrs9_coverage": 0.0002888297313531729,
+ "ifrs9_performing_reserve": 5429208.906803254,
+ "ifrs9_stage2_30dpd": 2580,
+ "ifrs9_stage2_ratio_only": 110,
+ "cured_loans_outside_scope": 1143,
+ "cured_upb": 121722159.11000001,
+ "weights": {
+  "base": 0.6,
+  "upside": 0.2,
+  "downside": 0.2
+ },
+ "sicr_ratio": 2.5,
+ "lgd_train_defaults": 3873,
+ "pd_train_loan_quarters": 3237628
+}

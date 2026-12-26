@@ -1,0 +1,32 @@
+{
+ "asof": "2019Q4",
+ "loans": 316812,
+ "upb": 57630989376.68001,
+ "cecl_undiscounted": 145978755.24432766,
+ "cecl_coverage": 0.0025329906153475994,
+ "cecl_discounted": 129708792.78875542,
+ "loss_first_12m": 36046158.4375,
+ "loss_first_5y": 129157237.8125,
+ "lifetime_pd": 0.03872925475498517,
+ "pd_12m": 0.006289007083577262,
+ "cecl_by_scenario": {
+  "base": 145978755.24432766,
+  "upside": 98360068.11956657,
+  "downside": 461006187.10912234
+ },
+ "ifrs9_reserve": 70017437.21257856,
+ "ifrs9_coverage": 0.0012089114007917845,
+ "ifrs9_performing_reserve": 40677875.76960934,
+ "ifrs9_stage2_30dpd": 2887,
+ "ifrs9_stage2_ratio_only": 212,
+ "cured_loans_outside_scope": 6779,
+ "cured_upb": 997390662.73,
+ "weights": {
+  "base": 0.6,
+  "upside": 0.2,
+  "downside": 0.2
+ },
+ "sicr_ratio": 2.5,
+ "lgd_train_defaults": 40803,
+ "pd_train_loan_quarters": 16325448
+}

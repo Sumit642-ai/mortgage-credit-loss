@@ -1,0 +1,645 @@
+vintage,check,n_bad,n_total,bad_rate,max_rate,status
+1999,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+1999,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+1999,orig: FICO outside 300-850,0,49614,0.0,0.0,PASS
+1999,orig: LTV outside 1-998,0,49997,0.0,0.0,PASS
+1999,orig: DTI outside 0-65,0,47999,0.0,0.0,PASS
+1999,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+1999,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+1999,orig: unknown state,0,50000,0.0,0.0,PASS
+1999,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+1999,orig: FICO missing,386,50000,0.00772,0.02,PASS
+1999,orig: LTV missing,3,50000,0.00006,0.01,PASS
+1999,perf: non-numeric value in numeric field,0,2503826,0.0,0.0,PASS
+1999,perf: invalid period,0,2503826,0.0,0.0,PASS
+1999,perf: duplicate loan-month,0,2503826,0.0,0.0,PASS
+1999,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+1999,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+1999,perf: missing month inside a loan's history,7,2453826,2.852688006403062e-6,0.001,PASS
+1999,perf: impossible delinquency jump,459,2451240,0.00018725216625055074,0.001,PASS
+1999,perf: record after zero balance,0,2503826,0.0,0.0,PASS
+1999,perf: unknown zero-balance code,0,49847,0.0,0.0,PASS
+1999,perf: negative UPB,0,2503826,0.0,0.0,PASS
+1999,perf: unreadable delinquency status,0,2503826,0.0,0.0,PASS
+1999,loss: components do not rebuild actual loss,0,439,0.0,0.01,PASS
+2000,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2000,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2000,orig: FICO outside 300-850,0,49295,0.0,0.0,PASS
+2000,orig: LTV outside 1-998,0,49995,0.0,0.0,PASS
+2000,orig: DTI outside 0-65,0,48856,0.0,0.0,PASS
+2000,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2000,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2000,orig: unknown state,0,50000,0.0,0.0,PASS
+2000,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2000,orig: FICO missing,705,50000,0.0141,0.02,PASS
+2000,orig: LTV missing,5,50000,0.0001,0.01,PASS
+2000,perf: non-numeric value in numeric field,0,1443310,0.0,0.0,PASS
+2000,perf: invalid period,0,1443310,0.0,0.0,PASS
+2000,perf: duplicate loan-month,0,1443310,0.0,0.0,PASS
+2000,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2000,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2000,perf: missing month inside a loan's history,38,1393310,0.00002727318400068901,0.001,PASS
+2000,perf: impossible delinquency jump,418,1389412,0.00030084668910301625,0.001,PASS
+2000,perf: record after zero balance,0,1443310,0.0,0.0,PASS
+2000,perf: unknown zero-balance code,0,49897,0.0,0.0,PASS
+2000,perf: negative UPB,0,1443310,0.0,0.0,PASS
+2000,perf: unreadable delinquency status,0,1443310,0.0,0.0,PASS
+2000,loss: components do not rebuild actual loss,0,580,0.0,0.01,PASS
+2001,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2001,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2001,orig: FICO outside 300-850,0,49747,0.0,0.0,PASS
+2001,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2001,orig: DTI outside 0-65,0,48892,0.0,0.0,PASS
+2001,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2001,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2001,orig: unknown state,0,50000,0.0,0.0,PASS
+2001,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2001,orig: FICO missing,253,50000,0.00506,0.02,PASS
+2001,orig: LTV missing,0,50000,0.0,0.01,PASS
+2001,perf: non-numeric value in numeric field,0,1977801,0.0,0.0,PASS
+2001,perf: invalid period,0,1977801,0.0,0.0,PASS
+2001,perf: duplicate loan-month,0,1977801,0.0,0.0,PASS
+2001,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2001,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2001,perf: missing month inside a loan's history,10,1927801,5.187257398455546e-6,0.001,PASS
+2001,perf: impossible delinquency jump,339,1924252,0.00017617235164625006,0.001,PASS
+2001,perf: record after zero balance,0,1977801,0.0,0.0,PASS
+2001,perf: unknown zero-balance code,0,49818,0.0,0.0,PASS
+2001,perf: negative UPB,0,1977801,0.0,0.0,PASS
+2001,perf: unreadable delinquency status,0,1977801,0.0,0.0,PASS
+2001,loss: components do not rebuild actual loss,0,541,0.0,0.01,PASS
+2002,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2002,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2002,orig: FICO outside 300-850,0,49592,0.0,0.0,PASS
+2002,orig: LTV outside 1-998,0,49995,0.0,0.0,PASS
+2002,orig: DTI outside 0-65,0,48997,0.0,0.0,PASS
+2002,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2002,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2002,orig: unknown state,0,50000,0.0,0.0,PASS
+2002,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2002,orig: FICO missing,408,50000,0.00816,0.02,PASS
+2002,orig: LTV missing,5,50000,0.0001,0.01,PASS
+2002,perf: non-numeric value in numeric field,0,2497266,0.0,0.0,PASS
+2002,perf: invalid period,0,2497266,0.0,0.0,PASS
+2002,perf: duplicate loan-month,0,2497266,0.0,0.0,PASS
+2002,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2002,perf: first month before origination quarter,1,50000,0.00002,0.001,PASS
+2002,perf: missing month inside a loan's history,4,2447266,1.6344770041344095e-6,0.001,PASS
+2002,perf: impossible delinquency jump,351,2443506,0.00014364605611772593,0.001,PASS
+2002,perf: record after zero balance,0,2497266,0.0,0.0,PASS
+2002,perf: unknown zero-balance code,0,49711,0.0,0.0,PASS
+2002,perf: negative UPB,0,2497266,0.0,0.0,PASS
+2002,perf: unreadable delinquency status,0,2497266,0.0,0.0,PASS
+2002,loss: components do not rebuild actual loss,0,600,0.0,0.01,PASS
+2003,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2003,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2003,orig: FICO outside 300-850,0,49977,0.0,0.0,PASS
+2003,orig: LTV outside 1-998,0,49997,0.0,0.0,PASS
+2003,orig: DTI outside 0-65,0,49049,0.0,0.0,PASS
+2003,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2003,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2003,orig: unknown state,0,50000,0.0,0.0,PASS
+2003,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2003,orig: FICO missing,23,50000,0.00046,0.02,PASS
+2003,orig: LTV missing,3,50000,0.00006,0.01,PASS
+2003,perf: non-numeric value in numeric field,0,4080343,0.0,0.0,PASS
+2003,perf: invalid period,0,4080343,0.0,0.0,PASS
+2003,perf: duplicate loan-month,0,4080343,0.0,0.0,PASS
+2003,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2003,perf: first month before origination quarter,1,50000,0.00002,0.001,PASS
+2003,perf: missing month inside a loan's history,8,4030343,1.984942720756025e-6,0.001,PASS
+2003,perf: impossible delinquency jump,354,4026295,0.00008792202260390756,0.001,PASS
+2003,perf: record after zero balance,0,4080343,0.0,0.0,PASS
+2003,perf: unknown zero-balance code,0,49313,0.0,0.0,PASS
+2003,perf: negative UPB,0,4080343,0.0,0.0,PASS
+2003,perf: unreadable delinquency status,0,4080343,0.0,0.0,PASS
+2003,loss: components do not rebuild actual loss,0,712,0.0,0.01,PASS
+2004,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2004,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2004,orig: FICO outside 300-850,0,49959,0.0,0.0,PASS
+2004,orig: LTV outside 1-998,0,49998,0.0,0.0,PASS
+2004,orig: DTI outside 0-65,0,49083,0.0,0.0,PASS
+2004,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2004,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2004,orig: unknown state,0,50000,0.0,0.0,PASS
+2004,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2004,orig: FICO missing,41,50000,0.00082,0.02,PASS
+2004,orig: LTV missing,2,50000,0.00004,0.01,PASS
+2004,perf: non-numeric value in numeric field,0,3988198,0.0,0.0,PASS
+2004,perf: invalid period,0,3988198,0.0,0.0,PASS
+2004,perf: duplicate loan-month,0,3988198,0.0,0.0,PASS
+2004,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2004,perf: first month before origination quarter,1,50000,0.00002,0.001,PASS
+2004,perf: missing month inside a loan's history,22,3938198,5.586311302783659e-6,0.001,PASS
+2004,perf: impossible delinquency jump,606,3930026,0.0001541974531466204,0.001,PASS
+2004,perf: record after zero balance,0,3988198,0.0,0.0,PASS
+2004,perf: unknown zero-balance code,0,49027,0.0,0.0,PASS
+2004,perf: negative UPB,0,3988198,0.0,0.0,PASS
+2004,perf: unreadable delinquency status,0,3988198,0.0,0.0,PASS
+2004,loss: components do not rebuild actual loss,0,1475,0.0,0.01,PASS
+2005,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2005,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2005,orig: FICO outside 300-850,0,49959,0.0,0.0,PASS
+2005,orig: LTV outside 1-998,0,49998,0.0,0.0,PASS
+2005,orig: DTI outside 0-65,0,48468,0.0,0.0,PASS
+2005,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2005,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2005,orig: unknown state,0,50000,0.0,0.0,PASS
+2005,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2005,orig: FICO missing,41,50000,0.00082,0.02,PASS
+2005,orig: LTV missing,2,50000,0.00004,0.01,PASS
+2005,perf: non-numeric value in numeric field,0,3880689,0.0,0.0,PASS
+2005,perf: invalid period,0,3880689,0.0,0.0,PASS
+2005,perf: duplicate loan-month,0,3880689,0.0,0.0,PASS
+2005,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2005,perf: first month before origination quarter,1,50000,0.00002,0.001,PASS
+2005,perf: missing month inside a loan's history,30,3830689,7.831489322155884e-6,0.001,PASS
+2005,perf: impossible delinquency jump,762,3817337,0.00019961559589839724,0.001,PASS
+2005,perf: record after zero balance,0,3880689,0.0,0.0,PASS
+2005,perf: unknown zero-balance code,0,48844,0.0,0.0,PASS
+2005,perf: negative UPB,0,3880689,0.0,0.0,PASS
+2005,perf: unreadable delinquency status,0,3880689,0.0,0.0,PASS
+2005,loss: components do not rebuild actual loss,0,2704,0.0,0.01,PASS
+2006,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2006,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2006,orig: FICO outside 300-850,0,49954,0.0,0.0,PASS
+2006,orig: LTV outside 1-998,0,49991,0.0,0.0,PASS
+2006,orig: DTI outside 0-65,0,48931,0.0,0.0,PASS
+2006,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2006,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2006,orig: unknown state,0,50000,0.0,0.0,PASS
+2006,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2006,orig: FICO missing,46,50000,0.00092,0.02,PASS
+2006,orig: LTV missing,9,50000,0.00018,0.01,PASS
+2006,perf: non-numeric value in numeric field,0,3206738,0.0,0.0,PASS
+2006,perf: invalid period,0,3206738,0.0,0.0,PASS
+2006,perf: duplicate loan-month,0,3206738,0.0,0.0,PASS
+2006,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2006,perf: first month before origination quarter,1,50000,0.00002,0.001,PASS
+2006,perf: missing month inside a loan's history,32,3156738,0.000010137046533478547,0.001,PASS
+2006,perf: impossible delinquency jump,1054,3137298,0.00033595788477855783,0.001,PASS
+2006,perf: record after zero balance,0,3206738,0.0,0.0,PASS
+2006,perf: unknown zero-balance code,0,48944,0.0,0.0,PASS
+2006,perf: negative UPB,0,3206738,0.0,0.0,PASS
+2006,perf: unreadable delinquency status,0,3206738,0.0,0.0,PASS
+2006,loss: components do not rebuild actual loss,0,3783,0.0,0.01,PASS
+2007,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2007,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2007,orig: FICO outside 300-850,0,49962,0.0,0.0,PASS
+2007,orig: LTV outside 1-998,0,49999,0.0,0.0,PASS
+2007,orig: DTI outside 0-65,0,48876,0.0,0.0,PASS
+2007,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2007,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2007,orig: unknown state,0,50000,0.0,0.0,PASS
+2007,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2007,orig: FICO missing,38,50000,0.00076,0.02,PASS
+2007,orig: LTV missing,1,50000,0.00002,0.01,PASS
+2007,perf: non-numeric value in numeric field,0,3015985,0.0,0.0,PASS
+2007,perf: invalid period,0,3015985,0.0,0.0,PASS
+2007,perf: duplicate loan-month,0,3015985,0.0,0.0,PASS
+2007,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2007,perf: first month before origination quarter,2,50000,0.00004,0.001,PASS
+2007,perf: missing month inside a loan's history,30,2965985,0.000010114683654839793,0.001,PASS
+2007,perf: impossible delinquency jump,1360,2944989,0.00046180138533624405,0.001,PASS
+2007,perf: record after zero balance,0,3015985,0.0,0.0,PASS
+2007,perf: unknown zero-balance code,0,48713,0.0,0.0,PASS
+2007,perf: negative UPB,0,3015985,0.0,0.0,PASS
+2007,perf: unreadable delinquency status,0,3015985,0.0,0.0,PASS
+2007,loss: components do not rebuild actual loss,0,4043,0.0,0.01,PASS
+2008,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2008,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2008,orig: FICO outside 300-850,0,49965,0.0,0.0,PASS
+2008,orig: LTV outside 1-998,0,49999,0.0,0.0,PASS
+2008,orig: DTI outside 0-65,0,48974,0.0,0.0,PASS
+2008,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2008,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2008,orig: unknown state,0,50000,0.0,0.0,PASS
+2008,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2008,orig: FICO missing,35,50000,0.0007,0.02,PASS
+2008,orig: LTV missing,1,50000,0.00002,0.01,PASS
+2008,perf: non-numeric value in numeric field,0,2459814,0.0,0.0,PASS
+2008,perf: invalid period,0,2459814,0.0,0.0,PASS
+2008,perf: duplicate loan-month,0,2459814,0.0,0.0,PASS
+2008,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2008,perf: first month before origination quarter,3,50000,0.00006,0.001,PASS
+2008,perf: missing month inside a loan's history,14,2409814,5.809577004698288e-6,0.001,PASS
+2008,perf: impossible delinquency jump,732,2399723,0.00030503520614670945,0.001,PASS
+2008,perf: record after zero balance,0,2459814,0.0,0.0,PASS
+2008,perf: unknown zero-balance code,0,48912,0.0,0.0,PASS
+2008,perf: negative UPB,0,2459814,0.0,0.0,PASS
+2008,perf: unreadable delinquency status,0,2459814,0.0,0.0,PASS
+2008,loss: components do not rebuild actual loss,0,1934,0.0,0.01,PASS
+2009,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2009,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2009,orig: FICO outside 300-850,0,49999,0.0,0.0,PASS
+2009,orig: LTV outside 1-998,0,49998,0.0,0.0,PASS
+2009,orig: DTI outside 0-65,0,44538,0.0,0.0,PASS
+2009,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2009,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2009,orig: unknown state,0,50000,0.0,0.0,PASS
+2009,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2009,orig: FICO missing,1,50000,0.00002,0.02,PASS
+2009,orig: LTV missing,2,50000,0.00004,0.01,PASS
+2009,perf: non-numeric value in numeric field,0,3166993,0.0,0.0,PASS
+2009,perf: invalid period,0,3166993,0.0,0.0,PASS
+2009,perf: duplicate loan-month,0,3166993,0.0,0.0,PASS
+2009,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2009,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2009,perf: missing month inside a loan's history,4,3116993,1.2832880920810537e-6,0.001,PASS
+2009,perf: impossible delinquency jump,202,3114777,0.00006485215474494643,0.001,PASS
+2009,perf: record after zero balance,0,3166993,0.0,0.0,PASS
+2009,perf: unknown zero-balance code,0,47761,0.0,0.0,PASS
+2009,perf: negative UPB,0,3166993,0.0,0.0,PASS
+2009,perf: unreadable delinquency status,0,3166993,0.0,0.0,PASS
+2009,loss: components do not rebuild actual loss,0,523,0.0,0.01,PASS
+2010,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2010,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2010,orig: FICO outside 300-850,0,49997,0.0,0.0,PASS
+2010,orig: LTV outside 1-998,0,49999,0.0,0.0,PASS
+2010,orig: DTI outside 0-65,0,35338,0.0,0.0,PASS
+2010,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2010,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2010,orig: unknown state,0,50000,0.0,0.0,PASS
+2010,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2010,orig: FICO missing,3,50000,0.00006,0.02,PASS
+2010,orig: LTV missing,1,50000,0.00002,0.01,PASS
+2010,perf: non-numeric value in numeric field,0,3455416,0.0,0.0,PASS
+2010,perf: invalid period,0,3455416,0.0,0.0,PASS
+2010,perf: duplicate loan-month,0,3455416,0.0,0.0,PASS
+2010,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2010,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2010,perf: missing month inside a loan's history,1,3405416,2.9364988007338897e-7,0.001,PASS
+2010,perf: impossible delinquency jump,126,3403412,0.00003702167119349641,0.001,PASS
+2010,perf: record after zero balance,0,3455416,0.0,0.0,PASS
+2010,perf: unknown zero-balance code,0,46922,0.0,0.0,PASS
+2010,perf: negative UPB,0,3455416,0.0,0.0,PASS
+2010,perf: unreadable delinquency status,0,3455416,0.0,0.0,PASS
+2010,loss: components do not rebuild actual loss,0,484,0.0,0.01,PASS
+2011,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2011,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2011,orig: FICO outside 300-850,0,50000,0.0,0.0,PASS
+2011,orig: LTV outside 1-998,0,49998,0.0,0.0,PASS
+2011,orig: DTI outside 0-65,0,34502,0.0,0.0,PASS
+2011,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2011,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2011,orig: unknown state,0,50000,0.0,0.0,PASS
+2011,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2011,orig: FICO missing,0,50000,0.0,0.02,PASS
+2011,orig: LTV missing,2,50000,0.00004,0.01,PASS
+2011,perf: non-numeric value in numeric field,0,3645574,0.0,0.0,PASS
+2011,perf: invalid period,0,3645574,0.0,0.0,PASS
+2011,perf: duplicate loan-month,0,3645574,0.0,0.0,PASS
+2011,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2011,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2011,perf: missing month inside a loan's history,4,3595574,1.112478842043023e-6,0.001,PASS
+2011,perf: impossible delinquency jump,146,3594384,0.00004061892107242854,0.001,PASS
+2011,perf: record after zero balance,0,3645574,0.0,0.0,PASS
+2011,perf: unknown zero-balance code,0,45595,0.0,0.0,PASS
+2011,perf: negative UPB,0,3645574,0.0,0.0,PASS
+2011,perf: unreadable delinquency status,0,3645574,0.0,0.0,PASS
+2011,loss: components do not rebuild actual loss,0,376,0.0,0.01,PASS
+2012,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2012,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2012,orig: FICO outside 300-850,0,50000,0.0,0.0,PASS
+2012,orig: LTV outside 1-998,0,49997,0.0,0.0,PASS
+2012,orig: DTI outside 0-65,0,32600,0.0,0.0,PASS
+2012,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2012,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2012,orig: unknown state,0,50000,0.0,0.0,PASS
+2012,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2012,orig: FICO missing,0,50000,0.0,0.02,PASS
+2012,orig: LTV missing,3,50000,0.00006,0.01,PASS
+2012,perf: non-numeric value in numeric field,0,4538907,0.0,0.0,PASS
+2012,perf: invalid period,0,4538907,0.0,0.0,PASS
+2012,perf: duplicate loan-month,0,4538907,0.0,0.0,PASS
+2012,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2012,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2012,perf: missing month inside a loan's history,0,4488907,0.0,0.001,PASS
+2012,perf: impossible delinquency jump,165,4487834,0.00003676606576802974,0.001,PASS
+2012,perf: record after zero balance,0,4538907,0.0,0.0,PASS
+2012,perf: unknown zero-balance code,0,40768,0.0,0.0,PASS
+2012,perf: negative UPB,0,4538907,0.0,0.0,PASS
+2012,perf: unreadable delinquency status,0,4538907,0.0,0.0,PASS
+2012,loss: components do not rebuild actual loss,0,374,0.0,0.01,PASS
+2013,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2013,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2013,orig: FICO outside 300-850,0,49999,0.0,0.0,PASS
+2013,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2013,orig: DTI outside 0-65,0,35616,0.0,0.0,PASS
+2013,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2013,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2013,orig: unknown state,0,50000,0.0,0.0,PASS
+2013,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2013,orig: FICO missing,1,50000,0.00002,0.02,PASS
+2013,orig: LTV missing,0,50000,0.0,0.01,PASS
+2013,perf: non-numeric value in numeric field,0,4228916,0.0,0.0,PASS
+2013,perf: invalid period,0,4228916,0.0,0.0,PASS
+2013,perf: duplicate loan-month,0,4228916,0.0,0.0,PASS
+2013,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2013,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2013,perf: missing month inside a loan's history,0,4178916,0.0,0.001,PASS
+2013,perf: impossible delinquency jump,185,4177816,0.00004428150976491066,0.001,PASS
+2013,perf: record after zero balance,0,4228916,0.0,0.0,PASS
+2013,perf: unknown zero-balance code,0,39809,0.0,0.0,PASS
+2013,perf: negative UPB,0,4228916,0.0,0.0,PASS
+2013,perf: unreadable delinquency status,0,4228916,0.0,0.0,PASS
+2013,loss: components do not rebuild actual loss,0,302,0.0,0.01,PASS
+2014,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2014,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2014,orig: FICO outside 300-850,0,49987,0.0,0.0,PASS
+2014,orig: LTV outside 1-998,0,49998,0.0,0.0,PASS
+2014,orig: DTI outside 0-65,0,42691,0.0,0.0,PASS
+2014,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2014,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2014,orig: unknown state,0,50000,0.0,0.0,PASS
+2014,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2014,orig: FICO missing,13,50000,0.00026,0.02,PASS
+2014,orig: LTV missing,2,50000,0.00004,0.01,PASS
+2014,perf: non-numeric value in numeric field,0,3420282,0.0,0.0,PASS
+2014,perf: invalid period,0,3420282,0.0,0.0,PASS
+2014,perf: duplicate loan-month,0,3420282,0.0,0.0,PASS
+2014,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2014,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2014,perf: missing month inside a loan's history,0,3370282,0.0,0.001,PASS
+2014,perf: impossible delinquency jump,220,3369474,0.00006529209010071008,0.001,PASS
+2014,perf: record after zero balance,0,3420282,0.0,0.0,PASS
+2014,perf: unknown zero-balance code,0,41469,0.0,0.0,PASS
+2014,perf: negative UPB,0,3420282,0.0,0.0,PASS
+2014,perf: unreadable delinquency status,0,3420282,0.0,0.0,PASS
+2014,loss: components do not rebuild actual loss,0,210,0.0,0.01,PASS
+2015,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2015,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2015,orig: FICO outside 300-850,0,50000,0.0,0.0,PASS
+2015,orig: LTV outside 1-998,0,49999,0.0,0.0,PASS
+2015,orig: DTI outside 0-65,0,45980,0.0,0.0,PASS
+2015,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2015,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2015,orig: unknown state,0,50000,0.0,0.0,PASS
+2015,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2015,orig: FICO missing,0,50000,0.0,0.02,PASS
+2015,orig: LTV missing,1,50000,0.00002,0.01,PASS
+2015,perf: non-numeric value in numeric field,0,3501425,0.0,0.0,PASS
+2015,perf: invalid period,0,3501425,0.0,0.0,PASS
+2015,perf: duplicate loan-month,0,3501425,0.0,0.0,PASS
+2015,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2015,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2015,perf: missing month inside a loan's history,2,3451425,5.794707982934585e-7,0.001,PASS
+2015,perf: impossible delinquency jump,205,3450858,0.00005940551596153768,0.001,PASS
+2015,perf: record after zero balance,0,3501425,0.0,0.0,PASS
+2015,perf: unknown zero-balance code,0,38747,0.0,0.0,PASS
+2015,perf: negative UPB,0,3501425,0.0,0.0,PASS
+2015,perf: unreadable delinquency status,0,3501425,0.0,0.0,PASS
+2015,loss: components do not rebuild actual loss,0,134,0.0,0.01,PASS
+2016,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2016,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2016,orig: FICO outside 300-850,0,50000,0.0,0.0,PASS
+2016,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2016,orig: DTI outside 0-65,0,47472,0.0,0.0,PASS
+2016,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2016,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2016,orig: unknown state,0,50000,0.0,0.0,PASS
+2016,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2016,orig: FICO missing,0,50000,0.0,0.02,PASS
+2016,orig: LTV missing,0,50000,0.0,0.01,PASS
+2016,perf: non-numeric value in numeric field,0,3421458,0.0,0.0,PASS
+2016,perf: invalid period,0,3421458,0.0,0.0,PASS
+2016,perf: duplicate loan-month,0,3421458,0.0,0.0,PASS
+2016,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2016,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2016,perf: missing month inside a loan's history,0,3371458,0.0,0.001,PASS
+2016,perf: impossible delinquency jump,171,3371239,0.00005072319108790566,0.001,PASS
+2016,perf: record after zero balance,0,3421458,0.0,0.0,PASS
+2016,perf: unknown zero-balance code,0,36257,0.0,0.0,PASS
+2016,perf: negative UPB,0,3421458,0.0,0.0,PASS
+2016,perf: unreadable delinquency status,0,3421458,0.0,0.0,PASS
+2016,loss: components do not rebuild actual loss,0,92,0.0,0.01,PASS
+2017,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2017,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2017,orig: FICO outside 300-850,0,49992,0.0,0.0,PASS
+2017,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2017,orig: DTI outside 0-65,0,48194,0.0,0.0,PASS
+2017,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2017,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2017,orig: unknown state,0,50000,0.0,0.0,PASS
+2017,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2017,orig: FICO missing,8,50000,0.00016,0.02,PASS
+2017,orig: LTV missing,0,50000,0.0,0.01,PASS
+2017,perf: non-numeric value in numeric field,0,2837053,0.0,0.0,PASS
+2017,perf: invalid period,0,2837053,0.0,0.0,PASS
+2017,perf: duplicate loan-month,0,2837053,0.0,0.0,PASS
+2017,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2017,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2017,perf: missing month inside a loan's history,1,2787053,3.588019316460792e-7,0.001,PASS
+2017,perf: impossible delinquency jump,271,2786683,0.00009724823383212227,0.001,PASS
+2017,perf: record after zero balance,0,2837053,0.0,0.0,PASS
+2017,perf: unknown zero-balance code,0,37899,0.0,0.0,PASS
+2017,perf: negative UPB,0,2837053,0.0,0.0,PASS
+2017,perf: unreadable delinquency status,0,2837053,0.0,0.0,PASS
+2017,loss: components do not rebuild actual loss,0,100,0.0,0.01,PASS
+2018,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2018,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2018,orig: FICO outside 300-850,0,49985,0.0,0.0,PASS
+2018,orig: LTV outside 1-998,0,49999,0.0,0.0,PASS
+2018,orig: DTI outside 0-65,0,49487,0.0,0.0,PASS
+2018,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2018,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2018,orig: unknown state,0,50000,0.0,0.0,PASS
+2018,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2018,orig: FICO missing,15,50000,0.0003,0.02,PASS
+2018,orig: LTV missing,1,50000,0.00002,0.01,PASS
+2018,perf: non-numeric value in numeric field,0,2089132,0.0,0.0,PASS
+2018,perf: invalid period,0,2089132,0.0,0.0,PASS
+2018,perf: duplicate loan-month,0,2089132,0.0,0.0,PASS
+2018,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2018,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2018,perf: missing month inside a loan's history,0,2039132,0.0,0.001,PASS
+2018,perf: impossible delinquency jump,225,2038917,0.00011035270194912299,0.001,PASS
+2018,perf: record after zero balance,0,2089132,0.0,0.0,PASS
+2018,perf: unknown zero-balance code,0,40271,0.0,0.0,PASS
+2018,perf: negative UPB,0,2089132,0.0,0.0,PASS
+2018,perf: unreadable delinquency status,0,2089132,0.0,0.0,PASS
+2018,loss: components do not rebuild actual loss,0,68,0.0,0.01,PASS
+2019,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2019,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2019,orig: FICO outside 300-850,0,49982,0.0,0.0,PASS
+2019,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2019,orig: DTI outside 0-65,0,49969,0.0,0.0,PASS
+2019,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2019,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2019,orig: unknown state,0,50000,0.0,0.0,PASS
+2019,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2019,orig: FICO missing,18,50000,0.00036,0.02,PASS
+2019,orig: LTV missing,0,50000,0.0,0.01,PASS
+2019,perf: non-numeric value in numeric field,0,1977122,0.0,0.0,PASS
+2019,perf: invalid period,0,1977122,0.0,0.0,PASS
+2019,perf: duplicate loan-month,0,1977122,0.0,0.0,PASS
+2019,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2019,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2019,perf: missing month inside a loan's history,0,1927122,0.0,0.001,PASS
+2019,perf: impossible delinquency jump,186,1926976,0.00009652429506127736,0.001,PASS
+2019,perf: record after zero balance,0,1977122,0.0,0.0,PASS
+2019,perf: unknown zero-balance code,0,36015,0.0,0.0,PASS
+2019,perf: negative UPB,0,1977122,0.0,0.0,PASS
+2019,perf: unreadable delinquency status,0,1977122,0.0,0.0,PASS
+2019,loss: components do not rebuild actual loss,0,48,0.0,0.01,PASS
+2020,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2020,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2020,orig: FICO outside 300-850,0,49994,0.0,0.0,PASS
+2020,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2020,orig: DTI outside 0-65,0,50000,0.0,0.0,PASS
+2020,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2020,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2020,orig: unknown state,0,50000,0.0,0.0,PASS
+2020,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2020,orig: FICO missing,6,50000,0.00012,0.02,PASS
+2020,orig: LTV missing,0,50000,0.0,0.01,PASS
+2020,perf: non-numeric value in numeric field,0,2611030,0.0,0.0,PASS
+2020,perf: invalid period,0,2611030,0.0,0.0,PASS
+2020,perf: duplicate loan-month,0,2611030,0.0,0.0,PASS
+2020,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2020,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2020,perf: missing month inside a loan's history,0,2561030,0.0,0.001,PASS
+2020,perf: impossible delinquency jump,97,2560789,0.000037878950589056735,0.001,PASS
+2020,perf: record after zero balance,0,2611030,0.0,0.0,PASS
+2020,perf: unknown zero-balance code,0,19940,0.0,0.0,PASS
+2020,perf: negative UPB,0,2611030,0.0,0.0,PASS
+2020,perf: unreadable delinquency status,0,2611030,0.0,0.0,PASS
+2020,loss: components do not rebuild actual loss,0,25,0.0,0.01,PASS
+2021,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2021,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2021,orig: FICO outside 300-850,0,49993,0.0,0.0,PASS
+2021,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2021,orig: DTI outside 0-65,0,49992,0.0,0.0,PASS
+2021,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2021,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2021,orig: unknown state,0,50000,0.0,0.0,PASS
+2021,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2021,orig: FICO missing,7,50000,0.00014,0.02,PASS
+2021,orig: LTV missing,0,50000,0.0,0.01,PASS
+2021,perf: non-numeric value in numeric field,0,2657066,0.0,0.0,PASS
+2021,perf: invalid period,0,2657066,0.0,0.0,PASS
+2021,perf: duplicate loan-month,0,2657066,0.0,0.0,PASS
+2021,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2021,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2021,perf: missing month inside a loan's history,0,2607066,0.0,0.001,PASS
+2021,perf: impossible delinquency jump,130,2606942,0.000049866855495826144,0.001,PASS
+2021,perf: record after zero balance,0,2657066,0.0,0.0,PASS
+2021,perf: unknown zero-balance code,0,10351,0.0,0.0,PASS
+2021,perf: negative UPB,0,2657066,0.0,0.0,PASS
+2021,perf: unreadable delinquency status,0,2657066,0.0,0.0,PASS
+2021,loss: components do not rebuild actual loss,0,24,0.0,0.01,PASS
+2022,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2022,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2022,orig: FICO outside 300-850,0,49991,0.0,0.0,PASS
+2022,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2022,orig: DTI outside 0-65,0,49996,0.0,0.0,PASS
+2022,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2022,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2022,orig: unknown state,0,50000,0.0,0.0,PASS
+2022,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2022,orig: FICO missing,9,50000,0.00018,0.02,PASS
+2022,orig: LTV missing,0,50000,0.0,0.01,PASS
+2022,perf: non-numeric value in numeric field,0,2151863,0.0,0.0,PASS
+2022,perf: invalid period,0,2151863,0.0,0.0,PASS
+2022,perf: duplicate loan-month,0,2151863,0.0,0.0,PASS
+2022,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2022,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2022,perf: missing month inside a loan's history,0,2101863,0.0,0.001,PASS
+2022,perf: impossible delinquency jump,237,2101391,0.00011278243791850256,0.001,PASS
+2022,perf: record after zero balance,0,2151863,0.0,0.0,PASS
+2022,perf: unknown zero-balance code,0,10995,0.0,0.0,PASS
+2022,perf: negative UPB,0,2151863,0.0,0.0,PASS
+2022,perf: unreadable delinquency status,0,2151863,0.0,0.0,PASS
+2022,loss: components do not rebuild actual loss,0,66,0.0,0.01,PASS
+2023,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2023,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2023,orig: FICO outside 300-850,0,49984,0.0,0.0,PASS
+2023,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2023,orig: DTI outside 0-65,0,49996,0.0,0.0,PASS
+2023,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2023,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2023,orig: unknown state,0,50000,0.0,0.0,PASS
+2023,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2023,orig: FICO missing,16,50000,0.00032,0.02,PASS
+2023,orig: LTV missing,0,50000,0.0,0.01,PASS
+2023,perf: non-numeric value in numeric field,0,1567055,0.0,0.0,PASS
+2023,perf: invalid period,0,1567055,0.0,0.0,PASS
+2023,perf: duplicate loan-month,0,1567055,0.0,0.0,PASS
+2023,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2023,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2023,perf: missing month inside a loan's history,0,1517055,0.0,0.001,PASS
+2023,perf: impossible delinquency jump,166,1516745,0.0001094448968020333,0.001,PASS
+2023,perf: record after zero balance,0,1567055,0.0,0.0,PASS
+2023,perf: unknown zero-balance code,0,14701,0.0,0.0,PASS
+2023,perf: negative UPB,0,1567055,0.0,0.0,PASS
+2023,perf: unreadable delinquency status,0,1567055,0.0,0.0,PASS
+2023,loss: components do not rebuild actual loss,0,38,0.0,0.01,PASS
+2024,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2024,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2024,orig: FICO outside 300-850,0,49985,0.0,0.0,PASS
+2024,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2024,orig: DTI outside 0-65,0,49999,0.0,0.0,PASS
+2024,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2024,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2024,orig: unknown state,0,50000,0.0,0.0,PASS
+2024,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2024,orig: FICO missing,15,50000,0.0003,0.02,PASS
+2024,orig: LTV missing,0,50000,0.0,0.01,PASS
+2024,perf: non-numeric value in numeric field,0,1074005,0.0,0.0,PASS
+2024,perf: invalid period,0,1074005,0.0,0.0,PASS
+2024,perf: duplicate loan-month,0,1074005,0.0,0.0,PASS
+2024,perf: loan not in origination file,0,50000,0.0,0.0,PASS
+2024,perf: first month before origination quarter,0,50000,0.0,0.001,PASS
+2024,perf: missing month inside a loan's history,0,1024005,0.0,0.001,PASS
+2024,perf: impossible delinquency jump,87,1023912,0.00008496823945807842,0.001,PASS
+2024,perf: record after zero balance,0,1074005,0.0,0.0,PASS
+2024,perf: unknown zero-balance code,0,10889,0.0,0.0,PASS
+2024,perf: negative UPB,0,1074005,0.0,0.0,PASS
+2024,perf: unreadable delinquency status,0,1074005,0.0,0.0,PASS
+2024,loss: components do not rebuild actual loss,0,6,0.0,0.01,PASS
+2025,orig: duplicate loan id,0,50000,0.0,0.0,PASS
+2025,orig: non-numeric value in numeric field,0,50000,0.0,0.0,PASS
+2025,orig: FICO outside 300-850,0,49981,0.0,0.0,PASS
+2025,orig: LTV outside 1-998,0,50000,0.0,0.0,PASS
+2025,orig: DTI outside 0-65,0,49999,0.0,0.0,PASS
+2025,orig: note rate missing or outside 0.5-20,0,50000,0.0,0.0,PASS
+2025,orig: original UPB missing or <= 0,0,50000,0.0,0.0,PASS
+2025,orig: unknown state,0,50000,0.0,0.0,PASS
+2025,orig: loan id without vintage,0,50000,0.0,0.0,PASS
+2025,orig: FICO missing,19,50000,0.00038,0.02,PASS
+2025,orig: LTV missing,0,50000,0.0,0.01,PASS
+2025,perf: non-numeric value in numeric field,0,541883,0.0,0.0,PASS
+2025,perf: invalid period,0,541883,0.0,0.0,PASS
+2025,perf: duplicate loan-month,0,541883,0.0,0.0,PASS
+2025,perf: loan not in origination file,0,49996,0.0,0.0,PASS
+2025,perf: first month before origination quarter,0,49996,0.0,0.001,PASS
+2025,perf: missing month inside a loan's history,0,491887,0.0,0.001,PASS
+2025,perf: impossible delinquency jump,30,478378,0.00006271191400942352,0.001,PASS
+2025,perf: record after zero balance,0,541883,0.0,0.0,PASS
+2025,perf: unknown zero-balance code,0,5021,0.0,0.0,PASS
+2025,perf: negative UPB,0,541883,0.0,0.0,PASS
+2025,perf: unreadable delinquency status,0,541883,0.0,0.0,PASS
+2025,loss: components do not rebuild actual loss,0,0,0.0,0.01,NO DATA
+2026,orig: duplicate loan id,0,25000,0.0,0.0,PASS
+2026,orig: non-numeric value in numeric field,0,25000,0.0,0.0,PASS
+2026,orig: FICO outside 300-850,0,24971,0.0,0.0,PASS
+2026,orig: LTV outside 1-998,0,25000,0.0,0.0,PASS
+2026,orig: DTI outside 0-65,0,25000,0.0,0.0,PASS
+2026,orig: note rate missing or outside 0.5-20,0,25000,0.0,0.0,PASS
+2026,orig: original UPB missing or <= 0,0,25000,0.0,0.0,PASS
+2026,orig: unknown state,0,25000,0.0,0.0,PASS
+2026,orig: loan id without vintage,0,25000,0.0,0.0,PASS
+2026,orig: FICO missing,29,25000,0.00116,0.02,PASS
+2026,orig: LTV missing,0,25000,0.0,0.01,PASS
+2026,perf: non-numeric value in numeric field,0,63330,0.0,0.0,PASS
+2026,perf: invalid period,0,63330,0.0,0.0,PASS
+2026,perf: duplicate loan-month,0,63330,0.0,0.0,PASS
+2026,perf: loan not in origination file,0,24988,0.0,0.0,PASS
+2026,perf: first month before origination quarter,0,24988,0.0,0.001,PASS
+2026,perf: missing month inside a loan's history,0,38342,0.0,0.001,PASS
+2026,perf: impossible delinquency jump,0,22559,0.0,0.001,PASS
+2026,perf: record after zero balance,0,63330,0.0,0.0,PASS
+2026,perf: unknown zero-balance code,0,140,0.0,0.0,PASS
+2026,perf: negative UPB,0,63330,0.0,0.0,PASS
+2026,perf: unreadable delinquency status,0,63330,0.0,0.0,PASS
+2026,loss: components do not rebuild actual loss,0,0,0.0,0.01,NO DATA
