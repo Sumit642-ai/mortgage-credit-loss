@@ -155,6 +155,59 @@ def replay_covid() -> None:
              "payment from a failed one, which is the case for a documented management overlay. Some defaults are still open, so losses can rise.")
 
 
+def year_by_year() -> None:
+    st.title("Year by year")
+    st.write("The same model, frozen at every year-end from 2004 to 2019. Each point compares its reserve with what those loans lost over the next five years.")
+    w = csv("walkforward.csv").with_columns(pl.col("year").cast(pl.String))
+    ok, low, high = (w.filter(e)["year"].to_list() for e in (pl.col("in_range"), pl.col("coverage") < 0.5, pl.col("coverage") > 2))
+    c = st.columns(3)
+    c[0].metric("Years far too low", len(low), help="Reserve below half of the actual loss")
+    c[1].metric("Years in range", len(ok), help="Reserve between half and twice the actual loss: " + (", ".join(ok) or "none"))
+    c[2].metric("Years far too high", len(high), help="Reserve above twice the actual loss")
+    series = {"Actual": RUNS["Actual"], "R2": RUNS["R2"], "R3": RUNS["R3"]}
+    fig = lines(w, "year", series, "loss_{}", "Reserve and actual five-year loss, by year the model was frozen", "Dollars")
+    fig.update_xaxes(type="category", title="Frozen at the end of")
+    show(fig, w.select("year", "book_loans", "loss_R2", "loss_R3", "loss_Actual", "coverage", "defaults_R2", "defaults_R3", "defaults_Actual"))
+    fig = go.Figure()
+    fig.add_scatter(x=w["year"], y=w["crisis_lgd_model"], name="Model frozen that year", mode="lines", line=dict(color="#f47230", width=2))
+    fig.add_scatter(x=w["year"], y=w["crisis_lgd_actual"], name="Actual", mode="lines", line=dict(color="#257de0", width=2))
+    fig.update_yaxes(tickformat=".0%", rangemode="tozero")
+    fig.update_xaxes(type="category", title="Frozen at the end of")
+    show(style(fig, "How long the model took to learn 2008: loss rate it gives the loans that defaulted in 2007-2011", "Share of balance"),
+         w.select("year", "lgd_train_defaults", "lgd_train_liquidations", "crisis_lgd_model", "crisis_lgd_actual"))
+    st.caption("Neighbouring points share loans and four of their five years, so they are not independent tests. In the second chart, models frozen from "
+               "2008 on had already seen part of the crisis, so it measures learning and not forecasting. Defaults from recent years can still produce losses.")
+
+
+def early_warning() -> None:
+    st.title("Early warning")
+    st.write("Six triggers watch a frozen model every quarter, using only what was known then. When one that measures size fires, the reserve is scaled by the error seen so far.")
+    names = {"Crisis (frozen 2006)": 2006, "Calm years (frozen 2012)": 2012, "COVID (frozen 2019)": 2019}
+    y = names[st.radio("Period", list(names), horizontal=True)]
+    s = csv("overlay_signals.csv").filter(pl.col("frozen") == y)
+    o = csv("overlay_reserves.csv").filter(pl.col("frozen") == y).with_columns(pl.col("year").cast(pl.String))
+    if o.height > 1:
+        fig = lines(o, "year", {"Actual": RUNS["Actual"], "refit": ("Refitted model", "#f47230"), "overlay": ("Frozen model with overlay", "#00b894"),
+                                "frozen": ("Frozen model", "#f2a600")}, "loss_{}", "Reserve at each year-end and the five-year loss that followed", "Dollars")
+        fig.update_xaxes(type="category", title="At the end of")
+        show(fig, o)
+    else:
+        r = o.row(0, named=True)
+        c = st.columns(3)
+        c[0].metric("Reserve at the end of 2019", money(r["loss_frozen"]))
+        c[1].metric("With overlay", money(r["loss_overlay"]))
+        c[2].metric("Actually lost", money(r["loss_Actual"]))
+        st.caption("Later year-ends cannot be scored yet, because their five years are not complete.")
+    labels = {"t_macro_drift": "Macro drift", "t_liquidation": "Liquidation rate", "t_severity": "Loss per liquidation", "t_outside_range": "LTV outside training range",
+              "t_defaults": "Too many defaults", "t_forbearance": "Payment relief"}
+    z = [[int(v) for v in s[c]] for c in labels]
+    fig = go.Figure(go.Heatmap(z=z, x=s["quarter"], y=list(labels.values()), colorscale=[[0, "#efefef"], [1, "#ec4647"]], zmin=0, zmax=1, showscale=False, xgap=2, ygap=2,
+                               text=[["Fired" if v else "Quiet" for v in r] for r in z], hovertemplate="%{y}, %{x}: %{text}<extra></extra>"))
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    show(style(fig, "When each trigger fired (red)", height=340).update_layout(hovermode="closest"), s)
+    st.caption("Macro drift fires in calm years too, so it is not a useful alarm. The rules were set before this test was run, but after the 2008 and COVID results were known.")
+
+
 def reserves() -> None:
     st.title("Reserves")
     d = st.radio("Reserve date", ["2006Q4", "2019Q4", "2025Q4"], index=2, horizontal=True)
@@ -237,4 +290,5 @@ def validation() -> None:
 
 st.navigation([st.Page(p, title=n, url_path=u, default=i == 0) for i, (p, n, u) in enumerate([
     (overview, "Overview", "overview"), (replay_2008, "2008 replay", "replay-2008"), (replay_covid, "COVID replay", "replay-covid"),
+    (year_by_year, "Year by year", "year-by-year"), (early_warning, "Early warning", "early-warning"),
     (reserves, "Reserves", "reserves"), (stress, "Stress test", "stress"), (validation, "Validation", "validation")])]).run()

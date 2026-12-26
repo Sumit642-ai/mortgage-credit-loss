@@ -4,7 +4,7 @@
 
 **Not approved for reserves or stress testing without overlays. Approved for research and for ranking loans by default risk.**
 
-The default model ranks loans well out of time. The loss model does not survive a change of regime. Frozen before 2008 it reserved 4% of the losses that followed; frozen before COVID it reserved 16 times them. There are 11 findings: 4 high, 5 medium and 2 low.
+The default model ranks loans well out of time. The loss model does not survive a change of regime. Frozen before 2008 it reserved 4% of the losses that followed; frozen before COVID it reserved 16 times them. There are 14 findings: 5 high, 7 medium and 2 low.
 
 **Independence.** The same author built and validated this model. A bank would require independent challenge, so treat this report as a self-assessment.
 
@@ -18,13 +18,16 @@ The default model ranks loans well out of time. The loss model does not survive 
 | F2 | High | The model is used outside the range of its data | To 2006Q4 the panel holds 79 loan-quarters above 100% mark-to-market LTV, with 0 defaults. In 2007-2011 there were 159,097 with 4,581 defaults. Every prediction for underwater loans was an extrapolation. | Report the share of the book outside the training range with every run. Require an overlay when it is material. |
 | F3 | High | Payment pauses are treated as failed loans | In 2020-2024 there were 15,468 defaults but only 395 liquidations; 6,651 defaults carried a forbearance or disaster flag. Expected losses were 16x the outcome. | Model forborne loans separately. Until then use a management overlay with an owner, a rationale and an expiry date. |
 | F4 | High | Default counts are too low in both crises | With the actual economy the model finds 8,514 of 12,884 defaults in Test A and 6,909 of 15,468 in Test B. In 2020 the predicted quarterly rate was 0.52% against 1.04% (12,535 defaults). | Add origination-quality drivers for 2005-2007 vintages and test non-linear unemployment effects. Recalibrate each year. |
-| F5 | Medium | Prepayments are over-predicted when rates fall and credit is tight | In Test A with the actual economy the model expects 137,125 payoffs; 98,426 happened. Loans that leave on paper cannot default, so losses are understated. | Add burnout and a lending-standards or refinance-eligibility driver. |
-| F6 | Medium | Macro inputs drift far outside the training range | PSI on the 4-quarter house price change was 3.0 at the 2006Q4 freeze date, against a red threshold of 0.25, while credit score and DTI stayed green. | Make macro PSI a trigger for review. Stable borrower features alone gave false comfort. |
-| F7 | Medium | Cured loans fall outside the default model | The model is built on loans that have never defaulted. At 2025Q4, 12,353 loans ($2.4bn) had defaulted before and were no longer 90 days late. They carry no reserve here. | Build a re-default model and hold these loans in stage 2. |
-| F8 | Medium | The reserve barely responds to unemployment | One extra point of unemployment moves the 2025Q4 CECL reserve by +0.8%; house prices 10% lower move it by +91.8%. The input is a four-quarter change, so the effect fades after a year and reverses when unemployment returns to average. | Test the level of unemployment beside its change. Until then do not use the model for unemployment-led scenarios. |
-| F9 | Medium | The sample is not a portfolio | The data holds 50,000 loans per full origination year whatever the year's volume, so dollar totals describe the sample only. | Apply origination-volume weights before quoting portfolio dollars. Rates within one origination year are unaffected. |
-| F10 | Low | The relative stage 2 test does very little | The 2.5x PD ratio moves 0 loans at 2025Q4 beyond the 3,383 caught by the 30-day backstop. | Calibrate the threshold. A test that rarely fires before delinquency gives no early warning. |
-| F11 | Low | Some losses are not disclosed | 400 liquidated loans in Test A have no published loss, mostly defect settlements, and count as zero. At average severity actual losses would be $564.1M, not $530.6M. | Keep reporting both figures. The conclusion does not change. |
+| F5 | High | Reserves lag the credit cycle | Refitted every year from 2004 to 2019, the reserve was within half to twice the actual five-year loss in 1 of 16 years. It covered 5% of the loss at the end of 2007 and was 3.2 times the loss at the end of 2012. | Do not rely on refitting to catch a turn. Pair the model with forward-looking downturn scenarios and an overlay that has rules for both raising and releasing it. |
+| F6 | Medium | The macro drift trigger always fires | Macro PSI above 0.25 fired in 21 of 21 quarters of a calm period as well as in both crises. | Replace it with a test of each state's macro values against their own long-run range. |
+| F7 | Medium | Loan age is extrapolated beyond the data | The model frozen in 2005 learned its slope for loans older than six years from 6,600 loan-quarters with 5 defaults. The slope is +2.17 per year of age (standard error 1.22), against +0.43 one year later. It forecast 10,847 defaults; 7,237 happened. | Hold the age effect flat beyond the oldest age with enough defaults, and record that age with every fit. |
+| F8 | Medium | Prepayments are over-predicted when rates fall and credit is tight | In Test A with the actual economy the model expects 137,125 payoffs; 98,426 happened. Loans that leave on paper cannot default, so losses are understated. | Add burnout and a lending-standards or refinance-eligibility driver. |
+| F9 | Medium | Macro inputs drift far outside the training range | PSI on the 4-quarter house price change was 3.0 at the 2006Q4 freeze date, against a red threshold of 0.25, while credit score and DTI stayed green. | Report macro drift beside borrower drift, but not as an alarm on its own: it also fires in calm years. |
+| F10 | Medium | Cured loans fall outside the default model | The model is built on loans that have never defaulted. At 2025Q4, 12,353 loans ($2.4bn) had defaulted before and were no longer 90 days late. They carry no reserve here. | Build a re-default model and hold these loans in stage 2. |
+| F11 | Medium | The reserve barely responds to unemployment | One extra point of unemployment moves the 2025Q4 CECL reserve by +0.8%; house prices 10% lower move it by +91.8%. The input is a four-quarter change, so the effect fades after a year and reverses when unemployment returns to average. | Test the level of unemployment beside its change. Until then do not use the model for unemployment-led scenarios. |
+| F12 | Medium | The sample is not a portfolio | The data holds 50,000 loans per full origination year whatever the year's volume, so dollar totals describe the sample only. | Apply origination-volume weights before quoting portfolio dollars. Rates within one origination year are unaffected. |
+| F13 | Low | The relative stage 2 test does very little | The 2.5x PD ratio moves 0 loans at 2025Q4 beyond the 3,383 caught by the 30-day backstop. | Calibrate the threshold. A test that rarely fires before delinquency gives no early warning. |
+| F14 | Low | Some losses are not disclosed | 400 liquidated loans in Test A have no published loss, mostly defect settlements, and count as zero. At average severity actual losses would be $564.1M, not $530.6M. | Keep reporting both figures. The conclusion does not change. |
 
 ## 3. Data quality
 
@@ -148,7 +151,7 @@ PSI against current loans in the last two years of training. Amber from 0.10, re
 | unemp_chg_4q | 1.66 | 11.79 | 9.56 | 0.57 | 5.24 |
 | hpi_chg_4q | 0.87 | 1.82 | 12.47 | 7.70 | 0.45 |
 
-Borrower quality barely moved while the macro inputs left their training range (F6). Macro features are shared by every loan in a state, so their PSI is naturally high and thresholds built for borrower features are strict. The direction is still informative.
+Borrower quality barely moved while the macro inputs left their training range (F9). Macro features are shared by every loan in a state, so their PSI is naturally high and thresholds built for borrower features are strict. The direction is still informative.
 
 ## 8. Outcomes analysis
 
@@ -181,6 +184,39 @@ The gap (actual minus R2) is -$126.0M. Forecast error is -$38.2M (30%) and model
 ![Gap](figures/gap.png)
 
 **Benchmark against no model.** In Test A the historical average gave $20.0M, slightly more than the model's $19.2M. For total losses the model added nothing over a constant rate. Its value was in ranking loans. In Test B the model ($134.1M) was closer than the average ($406.7M), though both were far too high.
+
+### Every year from 2004 to 2019
+
+The unchanged model is refitted at every year-end from 2004 to 2019 and its reserve compared with the next five years. A reserve counts as in range between half and twice the actual loss; that rule was set before the runs, when only the 2006 and 2019 results were known.
+
+| Frozen at end of | Loans | Reserve | With actual economy | Actual five-year loss | Reserve / actual |
+|---|---:|---:|---:|---:|---:|
+| 2004 | 129,932 | $7.5M | $5.1M | $71.6M | 0.10x |
+| 2005 | 157,753 | $13.8M | $24.4M | $211.3M | 0.07x |
+| 2006 | 188,307 | $19.2M | $47.5M | $530.6M | 0.04x |
+| 2007 | 218,991 | $40.7M | $86.6M | $869.2M | 0.05x |
+| 2008 | 245,536 | $108.9M | $189.3M | $925.0M | 0.12x |
+| 2009 | 240,446 | $286.1M | $402.2M | $609.2M | 0.47x |
+| 2010 | 237,353 | $433.7M | $511.5M | $381.9M | 1.14x |
+| 2011 | 242,180 | $461.3M | $321.7M | $222.6M | 2.07x |
+| 2012 | 228,263 | $392.5M | $196.8M | $124.4M | 3.16x |
+| 2013 | 228,046 | $246.0M | $138.5M | $82.3M | 2.99x |
+| 2014 | 250,002 | $228.6M | $125.8M | $55.5M | 4.12x |
+| 2015 | 265,526 | $194.3M | $117.3M | $38.0M | 5.11x |
+| 2016 | 273,465 | $163.3M | $107.5M | $25.5M | 6.42x |
+| 2017 | 289,899 | $154.2M | $107.4M | $17.2M | 8.94x |
+| 2018 | 309,231 | $130.0M | $105.6M | $11.5M | 11.29x |
+| 2019 | 316,812 | $134.1M | $96.0M | $8.2M | 16.45x |
+
+**The model would have caught 2008 only after it happened.** The reserve was below half of the loss at every freeze from 2004 to 2009. It was in range once, at the end of 2010, and more than twice the loss at every freeze from 2011. The one good year is where a rising reserve crosses falling losses, so it is not evidence of skill. The largest five-year loss followed 2008 ($925.0M), when the reserve was $108.9M.
+
+**Learning was slow.** Applied to the loans that defaulted in 2007-2011, the 2006 model gives a loss rate of 4.2%, the 2010 model 15.1% and the 2019 model 20.3%. The outcome was 26.0%. A default must be eight quarters old before it trains the model, and the average keeps calm years in it.
+
+**It was slow to let go.** The reserve stayed high while losses fell, and by 2019 it was 16 times the outcome. A reserve that is too low before a crisis and too high after it adds to the cycle.
+
+Neighbouring years share loans and four of their five outcome years, so these are not 16 independent tests. Defaults from the latest years can still produce losses.
+
+![Year by year](figures/walkforward.png)
 
 ## 9. Sensitivity
 
@@ -217,7 +253,46 @@ Fitted on all history, the severely adverse scenario costs $631.3M, or 0.813% of
 | Share of defaults in forbearance | Monthly | Above 10% |
 | Up-to-date-loan AUC | Yearly | Fall of more than 0.05 |
 
-These triggers are proposals. They have not been back-tested.
+The forbearance row is tested quarterly here; the AUC trigger has not been back-tested. The others have been:
+
+### Did the triggers and the overlay work?
+
+Six triggers watch a frozen model every quarter, using only what was known by then. When a trigger that measures size fires, the reserve is multiplied by the observed error, held between 0.2x and 5x. The rules were written after Tests A and B and the year-by-year test were known, but before this test was run, and were not changed afterwards.
+
+| Trigger | First fired: Crisis (2006) | First fired: Calm (2012) | First fired: COVID (2019) | Quarters fired: calm |
+|---|---:|---:|---:|---:|
+| Defaults above 1.25x forecast, two quarters running | 2008Q4 | never | 2021Q4 | 0 of 21 |
+| Loss per liquidation more than 25% off | 2007Q1 | 2016Q3 | 2021Q3 | 1 of 21 |
+| Liquidation rate more than 25% off | 2006Q4 | never | 2019Q4 | 0 of 21 |
+| Over 1% of balance above the training LTV range | 2007Q4 | never | never | 0 of 21 |
+| Macro PSI above 0.25 | 2006Q4 | 2012Q4 | 2019Q4 | 21 of 21 |
+| Over 10% of defaults in payment relief | never | 2017Q4 | 2020Q3 | 1 of 21 |
+
+| Model frozen | Reserve at end of | Frozen model | Multiplier | With overlay | Refitted model | Actual loss |
+|---|---:|---:|---:|---:|---:|---:|
+| 2006 | 2006 | $19.2M | 1.28x | $24.5M | $19.2M | $530.6M |
+| 2006 | 2007 | $32.1M | 1.51x | $48.5M | $40.7M | $869.2M |
+| 2006 | 2008 | $66.4M | 3.88x | $257.9M | $108.9M | $925.0M |
+| 2006 | 2009 | $94.6M | 5.00x | $473.0M | $286.1M | $609.2M |
+| 2006 | 2010 | $103.9M | 4.72x | $490.7M | $433.7M | $381.9M |
+| 2006 | 2011 | $125.2M | 4.00x | $501.2M | $461.3M | $222.6M |
+| 2012 | 2012 | $392.5M | 1.00x | $392.5M | $392.5M | $124.4M |
+| 2012 | 2013 | $250.2M | 1.00x | $250.2M | $246.0M | $82.3M |
+| 2012 | 2014 | $219.4M | 1.00x | $219.4M | $228.6M | $55.5M |
+| 2012 | 2015 | $178.0M | 1.00x | $178.0M | $194.3M | $38.0M |
+| 2012 | 2016 | $142.7M | 1.22x | $174.5M | $163.3M | $25.5M |
+| 2012 | 2017 | $123.0M | 1.00x | $123.0M | $154.2M | $17.2M |
+| 2019 | 2019 | $134.1M | 0.41x | $54.6M | $134.1M | $8.2M |
+
+**The overlay was faster than refitting, but not fast enough.** At the end of 2008 it covered 28% of the coming loss against 12% for a refitted model, and at the end of 2009 78% against 47%. At the end of 2007, before the worst losses, it covered only 6%. In 2010 and 2011 it overshot by more than refitting did.
+
+**What gave warning.** The liquidation rate was already off at the freeze date. Loss per liquidation fired once in 2007Q1 and then in every quarter from 2007Q4; the LTV range fired from 2007Q4. The default count, the usual measure, fired only in 2008Q4.
+
+**One trigger is useless as designed.** Macro PSI fired in 21 of 21 quarters of the calm period, so it cannot tell a crisis from a normal year. All loans in a state share one macro value, which makes its PSI large in any year.
+
+**In calm years the overlay did little harm and no good.** It left a reserve that was already too high almost unchanged. The default trigger looks only for too many defaults, so it cannot release a reserve.
+
+For COVID, only the freeze date can be scored, because later five-year outcomes are not complete. There the overlay cut the reserve to $54.6M, still 6.7 times the outcome.
 
 ## 12. References
 

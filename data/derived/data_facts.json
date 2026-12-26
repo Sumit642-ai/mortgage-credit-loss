@@ -4,5 +4,17 @@
  "underwater_2007_2011": 159097,
  "underwater_2007_2011_defaults": 4581,
  "fico_300": 299,
- "fico_301": 1
+ "fico_301": 1,
+ "old_loans_2005": {
+  "loan_quarters": 6600,
+  "defaults": 5,
+  "slope": 2.169394893895154,
+  "se": 1.2150565925307866
+ },
+ "old_loans_2006": {
+  "loan_quarters": 30167,
+  "defaults": 19,
+  "slope": 0.4283344639652639,
+  "se": 0.35125119106249314
+ }
 }

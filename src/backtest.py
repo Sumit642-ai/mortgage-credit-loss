@@ -100,8 +100,16 @@ def hide_small(d: pl.DataFrame) -> pl.DataFrame:
     ).drop("loss_loans")
 
 
+RUNS = (("R2", "flat", "champion"), ("R2_trend", "trend", "champion"), ("R3", "actual", "champion"),
+        ("R2_struct", "flat", "structural"), ("R3_struct", "actual", "structural"))
+
+
 def run_test(root: Path, name: str) -> dict:
-    asof, n_q = TESTS[name]
+    return run_asof(root, name, *TESTS[name])
+
+
+def run_asof(root: Path, name: str, asof: str, n_q: int, runs=RUNS) -> dict:
+    """Freeze at `asof`, project `n_q` quarters under `runs` (R2 and R3 are required)."""
     T = q_index(asof)
     proc = root / "data" / "processed"
     panel = pl.scan_parquet(proc / "panel" / "panel_*.parquet")
@@ -119,9 +127,8 @@ def run_test(root: Path, name: str) -> dict:
 
     pds, losses, prepaid = {}, {}, {}
     pds["R1"], losses["R1"], rates = naive(panel, book, T, n_q, lgd.mean_lgd)
-    for run, kind, g_model in (("R2", "flat", lgd), ("R2_trend", "trend", lgd), ("R3", "actual", lgd),
-                               ("R2_struct", "flat", alt), ("R3_struct", "actual", alt)):
-        p = project(model, g_model, book, macro_path(macro, T, n_q, kind), n_q)
+    for run, kind, which in runs:
+        p = project(model, lgd if which == "champion" else alt, book, macro_path(macro, T, n_q, kind), n_q)
         pds[run], losses[run], prepaid[run] = p.pd, p.loss, float(p.prepay.sum())
         del p
 
@@ -180,6 +187,6 @@ def run_test(root: Path, name: str) -> dict:
                              **{f"defaults_{r}": pds[r].sum(0).astype(float) for r in pds},
                              **{f"loss_{r}": losses[r].sum(0).astype(float) for r in pds}}).join(byq, on="dq", how="left")
     quarters = quarters.with_columns(quarter=pl.col("dq").map_elements(q_label, return_dtype=pl.String)).drop("dq")
-    return {"summary": pl.DataFrame(rows), "facts": facts, "segments": hide_small(pl.concat(seg)),
+    return {"summary": pl.DataFrame(rows), "facts": facts, "lgd_model": lgd, "segments": hide_small(pl.concat(seg)),
             "quarters": hide_small(quarters.sort("quarter")), "coefficients": model.table(),
             "lgd": pl.DataFrame({"feature": L.NAMES, "p_liquidation": lgd.b_liq, "severity": lgd.b_sev})}

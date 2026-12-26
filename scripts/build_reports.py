@@ -56,6 +56,11 @@ DQ = csv("dq_report.csv").group_by("check", maintain_order=True).agg(pl.col("n_b
 REC = csv("panel_reconciliation.csv").drop("vintage").sum().row(0, named=True)
 A, B = T["A"], T["B"]
 FACT = js("data_facts.json")
+W = csv("walkforward.csv")
+WY = {r["year"]: r for r in W.iter_rows(named=True)}
+SIG, OV = csv("overlay_signals.csv"), {(r["frozen"], r["year"]): r for r in csv("overlay_reserves.csv").iter_rows(named=True)}
+TRIG = {"defaults": "Defaults above 1.25x forecast, two quarters running", "severity": "Loss per liquidation more than 25% off", "liquidation": "Liquidation rate more than 25% off",
+        "outside_range": "Over 1% of balance above the training LTV range", "macro_drift": "Macro PSI above 0.25", "forbearance": "Over 10% of defaults in payment relief"}
 seg = lambda t, s, b: csv(f"test{t}_segments.csv").filter(pl.col("segment") == s, pl.col("band") == b).row(0, named=True)
 coef = lambda t, f, o="default", mod="current": csv(f"test{t}_coefficients.csv").filter(
     pl.col("feature") == f, pl.col("outcome") == o, pl.col("model") == mod).row(0, named=True)
@@ -79,6 +84,16 @@ def save(fig, name):
 
 def figures():
     (DOCS / "figures").mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+    for c, lab, col in (("loss_Actual", "Actual", BLUE), ("loss_R2", "Reserve, flat forecast", ORANGE)):
+        axes[0].plot(W["year"], W[c] / 1e6, color=col, lw=2, label=lab)
+    ax_style(axes[0], "Reserve and five-year loss, by freeze year ($M)"); axes[0].set_ylim(0); axes[0].legend(frameon=False, fontsize=8)
+    for c, lab, col in (("crisis_lgd_actual", "Actual", BLUE), ("crisis_lgd_model", "Model frozen that year", ORANGE)):
+        axes[1].plot(W["year"], W[c] * 100, color=col, lw=2, label=lab)
+    ax_style(axes[1], "Loss rate on the 2007-2011 defaults, %"); axes[1].set_ylim(0); axes[1].legend(frameon=False, fontsize=8)
+    for ax in axes:
+        ax.set_xticks(range(2004, 2020, 3)); ax.set_xlabel("Frozen at the end of", fontsize=8, color="#666666")
+    save(fig, "walkforward")
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
     for ax, t, name in zip(axes, "AB", ("2008 test", "COVID test")):
         q = csv(f"test{t}_quarters.csv")
@@ -174,6 +189,69 @@ def psi_table(t):
     return table(["Feature", *p.columns[1:]], [[r[0], *(f"{v:.2f}" for v in r[1:])] for r in p.iter_rows()])
 
 
+def first_fired(frozen: int, t: str) -> str:
+    d = SIG.filter(pl.col("frozen") == frozen, pl.col(f"t_{t}"))["quarter"]
+    return d[0] if len(d) else "never"
+
+
+def fired(frozen: int, t: str) -> str:
+    d = SIG.filter(pl.col("frozen") == frozen)[f"t_{t}"]
+    return f"{int(d.sum())} of {len(d)}"
+
+
+def walk_table() -> str:
+    return table(["Frozen at end of", "Loans", "Reserve", "With actual economy", "Actual five-year loss", "Reserve / actual"],
+                 [[r["year"], f"{r['book_loans']:,}", m(r["loss_R2"]), m(r["loss_R3"]), m(r["loss_Actual"]), f"{r['coverage']:.2f}x"] for r in WY.values()])
+
+
+def walk_text() -> str:
+    years = lambda e: W.filter(e)["year"].to_list()
+    ok, low, high = years(pl.col("in_range")), years(pl.col("coverage") < 0.5), years(pl.col("coverage") > 2)
+    # The wording below holds only for this shape of result.
+    assert len(ok) == 1 and max(low) < ok[0] < min(high)
+    y, peak = ok[0], W.sort("loss_Actual")["year"][-1]
+    return f"""The unchanged model is refitted at every year-end from 2004 to 2019 and its reserve compared with the next five years. A reserve counts as in range between half and twice the actual loss; that rule was set before the runs, when only the 2006 and 2019 results were known.
+
+{walk_table()}
+
+**The model would have caught 2008 only after it happened.** The reserve was below half of the loss at every freeze from {low[0]} to {low[-1]}. It was in range once, at the end of {y}, and more than twice the loss at every freeze from {high[0]}. The one good year is where a rising reserve crosses falling losses, so it is not evidence of skill. The largest five-year loss followed {peak} ({m(WY[peak]['loss_Actual'])}), when the reserve was {m(WY[peak]['loss_R2'])}.
+
+**Learning was slow.** Applied to the loans that defaulted in 2007-2011, the {A['asof'][:4]} model gives a loss rate of {WY[2006]['crisis_lgd_model']:.1%}, the 2010 model {WY[2010]['crisis_lgd_model']:.1%} and the 2019 model {WY[2019]['crisis_lgd_model']:.1%}. The outcome was {WY[2006]['crisis_lgd_actual']:.1%}. A default must be eight quarters old before it trains the model, and the average keeps calm years in it.
+
+**It was slow to let go.** The reserve stayed high while losses fell, and by 2019 it was {WY[2019]['coverage']:.0f} times the outcome. A reserve that is too low before a crisis and too high after it adds to the cycle.
+
+Neighbouring years share loans and four of their five outcome years, so these are not {len(WY)} independent tests. Defaults from the latest years can still produce losses.
+
+![Year by year](figures/walkforward.png)"""
+
+
+def overlay_text() -> str:
+    names = {2006: "Crisis (2006)", 2012: "Calm (2012)", 2019: "COVID (2019)"}
+    t1 = table(["Trigger", *[f"First fired: {n}" for n in names.values()], "Quarters fired: calm"],
+               [[lab, *[first_fired(y, t) for y in names], fired(2012, t)] for t, lab in TRIG.items()])
+    t2 = table(["Model frozen", "Reserve at end of", "Frozen model", "Multiplier", "With overlay", "Refitted model", "Actual loss"],
+               [[f, y, m(r["loss_frozen"]), f"{r['multiplier']:.2f}x", m(r["loss_overlay"]), m(r["loss_refit"]), m(r["loss_Actual"])] for (f, y), r in OV.items()])
+    g = lambda y, c: OV[2006, y][c] / OV[2006, y]["loss_Actual"]
+    better = [y for y in range(2006, 2012) if abs(OV[2006, y]["loss_overlay"] - OV[2006, y]["loss_Actual"]) < abs(OV[2006, y]["loss_refit"] - OV[2006, y]["loss_Actual"])]
+    assert better == [2006, 2007, 2008, 2009]
+    assert SIG.filter(pl.col('frozen') == 2006, pl.col('quarter') >= '2007Q4')['t_severity'].all()
+    return f"""Six triggers watch a frozen model every quarter, using only what was known by then. When a trigger that measures size fires, the reserve is multiplied by the observed error, held between 0.2x and 5x. The rules were written after Tests A and B and the year-by-year test were known, but before this test was run, and were not changed afterwards.
+
+{t1}
+
+{t2}
+
+**The overlay was faster than refitting, but not fast enough.** At the end of 2008 it covered {g(2008, 'loss_overlay'):.0%} of the coming loss against {g(2008, 'loss_refit'):.0%} for a refitted model, and at the end of 2009 {g(2009, 'loss_overlay'):.0%} against {g(2009, 'loss_refit'):.0%}. At the end of 2007, before the worst losses, it covered only {g(2007, 'loss_overlay'):.0%}. In 2010 and 2011 it overshot by more than refitting did.
+
+**What gave warning.** The liquidation rate was already off at the freeze date. Loss per liquidation fired once in {first_fired(2006, 'severity')} and then in every quarter from 2007Q4; the LTV range fired from {first_fired(2006, 'outside_range')}. The default count, the usual measure, fired only in {first_fired(2006, 'defaults')}.
+
+**One trigger is useless as designed.** Macro PSI fired in {fired(2012, 'macro_drift')} quarters of the calm period, so it cannot tell a crisis from a normal year. All loans in a state share one macro value, which makes its PSI large in any year.
+
+**In calm years the overlay did little harm and no good.** It left a reserve that was already too high almost unchanged. The default trigger looks only for too many defaults, so it cannot release a reserve.
+
+For COVID, only the freeze date can be scored, because later five-year outcomes are not complete. There the overlay cut the reserve to {m(OV[2019, 2019]['loss_overlay'])}, still {OV[2019, 2019]['loss_overlay'] / OV[2019, 2019]['loss_Actual']:.1f} times the outcome."""
+
+
 def findings() -> list[tuple]:
     r3a, up = S["A"]["R3"], DISC["B"]["logit", "2020"]
     sa = STR[FULL, "severely_adverse"]
@@ -190,12 +268,21 @@ def findings() -> list[tuple]:
         ("F4", "High", "Default counts are too low in both crises",
          f"With the actual economy the model finds {r3a['defaults']:,.0f} of {S['A']['Actual']['defaults']:,.0f} defaults in Test A and {S['B']['R3']['defaults']:,.0f} of {S['B']['Actual']['defaults']:,.0f} in Test B. In 2020 the predicted quarterly rate was {up['predicted_rate']:.2%} against {up['actual_rate']:.2%} ({up['n_defaults']:,} defaults).",
          "Add origination-quality drivers for 2005-2007 vintages and test non-linear unemployment effects. Recalibrate each year."),
+        ("F12", "High", "Reserves lag the credit cycle",
+         f"Refitted every year from 2004 to 2019, the reserve was within half to twice the actual five-year loss in {int(W['in_range'].sum())} of {W.height} years. It covered {WY[2007]['coverage']:.0%} of the loss at the end of 2007 and was {WY[2012]['coverage']:.1f} times the loss at the end of 2012.",
+         "Do not rely on refitting to catch a turn. Pair the model with forward-looking downturn scenarios and an overlay that has rules for both raising and releasing it."),
+        ("F13", "Medium", "The macro drift trigger always fires",
+         f"Macro PSI above 0.25 fired in {fired(2012, 'macro_drift')} quarters of a calm period as well as in both crises.",
+         "Replace it with a test of each state's macro values against their own long-run range."),
+        ("F14", "Medium", "Loan age is extrapolated beyond the data",
+         f"The model frozen in 2005 learned its slope for loans older than six years from {FACT['old_loans_2005']['loan_quarters']:,} loan-quarters with {FACT['old_loans_2005']['defaults']} defaults. The slope is {FACT['old_loans_2005']['slope']:+.2f} per year of age (standard error {FACT['old_loans_2005']['se']:.2f}), against {FACT['old_loans_2006']['slope']:+.2f} one year later. It forecast {WY[2005]['defaults_R2']:,.0f} defaults; {WY[2005]['defaults_Actual']:,.0f} happened.",
+         "Hold the age effect flat beyond the oldest age with enough defaults, and record that age with every fit."),
         ("F5", "Medium", "Prepayments are over-predicted when rates fall and credit is tight",
          f"In Test A with the actual economy the model expects {A['prepaid_R3']:,.0f} payoffs; {A['actual_prepaid']:,} happened. Loans that leave on paper cannot default, so losses are understated.",
          "Add burnout and a lending-standards or refinance-eligibility driver."),
         ("F6", "Medium", "Macro inputs drift far outside the training range",
          f"PSI on the 4-quarter house price change was {PSI['A'].filter(pl.col('feature') == 'hpi_chg_4q')['psi'][0]:.1f} at the 2006Q4 freeze date, against a red threshold of 0.25, while credit score and DTI stayed green.",
-         "Make macro PSI a trigger for review. Stable borrower features alone gave false comfort."),
+         "Report macro drift beside borrower drift, but not as an alarm on its own: it also fires in calm years."),
         ("F7", "Medium", "Cured loans fall outside the default model",
          f"The model is built on loans that have never defaulted. At 2025Q4, {RES['2025Q4']['cured_loans_outside_scope']:,} loans ({m(RES['2025Q4']['cured_upb'])}) had defaulted before and were no longer 90 days late. They carry no reserve here.",
          "Build a re-default model and hold these loans in stage 2."),
@@ -226,6 +313,11 @@ def numbered(rows):
     """IDs follow the order of the list, highest rating first."""
     rank = {"High": 0, "Medium": 1, "Low": 2}
     return [(f"F{i}", *r[1:]) for i, r in enumerate(sorted(rows, key=lambda r: rank[r[1]]), 1)]
+
+
+def ref(title: str) -> str:
+    """Current ID of a finding, so that text keeps pointing at the right one."""
+    return next(r[0] for r in numbered(findings()) if r[2].startswith(title))
 
 
 def model_document() -> str:
@@ -378,6 +470,14 @@ Feeding in the actual economy lowered expected losses instead of raising them: t
 
 ![Defaults](figures/defaults.png)
 
+### 7.4 Every year from 2004 to 2019
+
+{walk_text()}
+
+### 7.5 Early warning and overlay
+
+{overlay_text()}
+
 ## 8. Stress test
 
 The book is every loan active at 2025Q4: {STR[FULL, 'baseline']['loans']:,} loans, {m(STR[FULL, 'baseline']['upb'])}. The Fed's 2026 scenarios run from 2026Q1 to 2029Q1. National paths are mapped to states with a beta: the slope of the state's four-quarter change on the national one, on history to 2025Q4.
@@ -443,7 +543,7 @@ The tolerances were set before the data was seen.
 
 **Supported.** Treating prepayment as a competing risk is right for a product where most loans end in payoff. Making delinquency a state is needed for multi-year projection. Coefficient signs are sensible in both fits. Splitting LGD into liquidation and severity reflects that most delinquent loans cure in normal times.
 
-**Challenged.** The severity curve is purely statistical, so it learns no LTV effect when the data hides one (F1). LTV above 80 is one straight line extended far beyond the 2006 data (F2). No input captures falling lending standards, and the model misses the 2005 and 2006 originations most (F4).
+**Challenged.** The severity curve is purely statistical, so it learns no LTV effect when the data hides one ({ref('Loss given default')}). LTV above 80 is one straight line extended far beyond the 2006 data ({ref('The model is used outside')}). No input captures falling lending standards, and the model misses the 2005 and 2006 originations most ({ref('Default counts')}).
 
 ## 5. Discrimination
 
@@ -491,7 +591,7 @@ PSI against current loans in the last two years of training. Amber from 0.10, re
 
 {psi_table('B')}
 
-Borrower quality barely moved while the macro inputs left their training range (F6). Macro features are shared by every loan in a state, so their PSI is naturally high and thresholds built for borrower features are strict. The direction is still informative.
+Borrower quality barely moved while the macro inputs left their training range ({ref('Macro inputs')}). Macro features are shared by every loan in a state, so their PSI is naturally high and thresholds built for borrower features are strict. The direction is still informative.
 
 ## 8. Outcomes analysis
 
@@ -509,6 +609,10 @@ Borrower quality barely moved while the macro inputs left their training range (
 
 **Benchmark against no model.** In Test A the historical average gave {m(S['A']['R1']['loss'])}, slightly more than the model's {m(S['A']['R2']['loss'])}. For total losses the model added nothing over a constant rate. Its value was in ranking loans. In Test B the model ({m(S['B']['R2']['loss'])}) was closer than the average ({m(S['B']['R1']['loss'])}), though both were far too high.
 
+### Every year from 2004 to 2019
+
+{walk_text()}
+
 ## 9. Sensitivity
 
 {table(["Shock to the 2025Q4 base path", "CECL reserve", "Change"], [[r["shock"], m(r["reserve"]), f"{r['change']:+.1%}"] for r in SENS.iter_rows(named=True)])}
@@ -525,7 +629,11 @@ Base reserve {m(SENS['base'][0])}. Lifetime losses are {m(RES['2025Q4']['cecl_by
 
 {table(["Measure", "Frequency", "Trigger"], [["Predicted and actual default rate by grade", "Quarterly", "Actual above 1.25x predicted for two quarters"], ["Macro PSI", "Quarterly", "Above 0.25"], ["Share of balance above the training LTV range", "Quarterly", "Above 1% of balance"], ["Liquidation rate and severity against model", "Half-yearly", "Outside +/- 25%"], ["Share of defaults in forbearance", "Monthly", "Above 10%"], ["Up-to-date-loan AUC", "Yearly", "Fall of more than 0.05"]]).replace("---:", "---")}
 
-These triggers are proposals. They have not been back-tested.
+The forbearance row is tested quarterly here; the AUC trigger has not been back-tested. The others have been:
+
+### Did the triggers and the overlay work?
+
+{overlay_text()}
 
 ## 12. References
 

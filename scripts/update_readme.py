@@ -35,6 +35,20 @@ def section(t: str) -> str:
     return "\n".join(out)
 
 
+def cycle() -> str:
+    d = ROOT / "data" / "derived"
+    rows = list(csv.DictReader(open(d / "walkforward.csv", encoding="utf-8")))
+    out = ["### Every year from 2004 to 2019", "", "The same model, refitted at each year-end and compared with the next five years of losses.", "",
+           "| Frozen at end of | Reserve | Actual loss | Reserve / actual |", "|---|---:|---:|---:|"]
+    out += [f"| {r['year']} | {m(float(r['loss_R2']))} | {m(float(r['loss_Actual']))} | {float(r['coverage']):.2f}x |" for r in rows]
+    out += ["", "### Early-warning overlay on the model frozen in 2006", "",
+            "| At end of | Frozen model | With overlay | Refitted model | Actual loss |", "|---|---:|---:|---:|---:|"]
+    for r in csv.DictReader(open(d / "overlay_reserves.csv", encoding="utf-8")):
+        if r["frozen"] == "2006":
+            out.append(f"| {r['year']} | " + " | ".join(m(float(r[c])) for c in ("loss_frozen", "loss_overlay", "loss_refit", "loss_Actual")) + " |")
+    return "\n".join(out) + "\n"
+
+
 def extras() -> str:
     d = ROOT / "data" / "derived"
     rows = lambda n: list(csv.DictReader(open(d / n, encoding="utf-8")))
@@ -59,4 +73,4 @@ if __name__ == "__main__":
     p = ROOT / "README.md"
     s = p.read_text(encoding="utf-8")
     a, b = s.index(START) + len(START), s.index(END)
-    p.write_text(s[:a] + "\n" + "\n".join([*(section(t) for t in "AB"), extras()]) + s[b:], encoding="utf-8", newline="\n")
+    p.write_text(s[:a] + "\n" + "\n".join([*(section(t) for t in "AB"), cycle(), extras()]) + s[b:], encoding="utf-8", newline="\n")

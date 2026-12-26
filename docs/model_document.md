@@ -180,6 +180,78 @@ Feeding in the actual economy lowered expected losses instead of raising them: t
 
 ![Defaults](figures/defaults.png)
 
+### 7.4 Every year from 2004 to 2019
+
+The unchanged model is refitted at every year-end from 2004 to 2019 and its reserve compared with the next five years. A reserve counts as in range between half and twice the actual loss; that rule was set before the runs, when only the 2006 and 2019 results were known.
+
+| Frozen at end of | Loans | Reserve | With actual economy | Actual five-year loss | Reserve / actual |
+|---|---:|---:|---:|---:|---:|
+| 2004 | 129,932 | $7.5M | $5.1M | $71.6M | 0.10x |
+| 2005 | 157,753 | $13.8M | $24.4M | $211.3M | 0.07x |
+| 2006 | 188,307 | $19.2M | $47.5M | $530.6M | 0.04x |
+| 2007 | 218,991 | $40.7M | $86.6M | $869.2M | 0.05x |
+| 2008 | 245,536 | $108.9M | $189.3M | $925.0M | 0.12x |
+| 2009 | 240,446 | $286.1M | $402.2M | $609.2M | 0.47x |
+| 2010 | 237,353 | $433.7M | $511.5M | $381.9M | 1.14x |
+| 2011 | 242,180 | $461.3M | $321.7M | $222.6M | 2.07x |
+| 2012 | 228,263 | $392.5M | $196.8M | $124.4M | 3.16x |
+| 2013 | 228,046 | $246.0M | $138.5M | $82.3M | 2.99x |
+| 2014 | 250,002 | $228.6M | $125.8M | $55.5M | 4.12x |
+| 2015 | 265,526 | $194.3M | $117.3M | $38.0M | 5.11x |
+| 2016 | 273,465 | $163.3M | $107.5M | $25.5M | 6.42x |
+| 2017 | 289,899 | $154.2M | $107.4M | $17.2M | 8.94x |
+| 2018 | 309,231 | $130.0M | $105.6M | $11.5M | 11.29x |
+| 2019 | 316,812 | $134.1M | $96.0M | $8.2M | 16.45x |
+
+**The model would have caught 2008 only after it happened.** The reserve was below half of the loss at every freeze from 2004 to 2009. It was in range once, at the end of 2010, and more than twice the loss at every freeze from 2011. The one good year is where a rising reserve crosses falling losses, so it is not evidence of skill. The largest five-year loss followed 2008 ($925.0M), when the reserve was $108.9M.
+
+**Learning was slow.** Applied to the loans that defaulted in 2007-2011, the 2006 model gives a loss rate of 4.2%, the 2010 model 15.1% and the 2019 model 20.3%. The outcome was 26.0%. A default must be eight quarters old before it trains the model, and the average keeps calm years in it.
+
+**It was slow to let go.** The reserve stayed high while losses fell, and by 2019 it was 16 times the outcome. A reserve that is too low before a crisis and too high after it adds to the cycle.
+
+Neighbouring years share loans and four of their five outcome years, so these are not 16 independent tests. Defaults from the latest years can still produce losses.
+
+![Year by year](figures/walkforward.png)
+
+### 7.5 Early warning and overlay
+
+Six triggers watch a frozen model every quarter, using only what was known by then. When a trigger that measures size fires, the reserve is multiplied by the observed error, held between 0.2x and 5x. The rules were written after Tests A and B and the year-by-year test were known, but before this test was run, and were not changed afterwards.
+
+| Trigger | First fired: Crisis (2006) | First fired: Calm (2012) | First fired: COVID (2019) | Quarters fired: calm |
+|---|---:|---:|---:|---:|
+| Defaults above 1.25x forecast, two quarters running | 2008Q4 | never | 2021Q4 | 0 of 21 |
+| Loss per liquidation more than 25% off | 2007Q1 | 2016Q3 | 2021Q3 | 1 of 21 |
+| Liquidation rate more than 25% off | 2006Q4 | never | 2019Q4 | 0 of 21 |
+| Over 1% of balance above the training LTV range | 2007Q4 | never | never | 0 of 21 |
+| Macro PSI above 0.25 | 2006Q4 | 2012Q4 | 2019Q4 | 21 of 21 |
+| Over 10% of defaults in payment relief | never | 2017Q4 | 2020Q3 | 1 of 21 |
+
+| Model frozen | Reserve at end of | Frozen model | Multiplier | With overlay | Refitted model | Actual loss |
+|---|---:|---:|---:|---:|---:|---:|
+| 2006 | 2006 | $19.2M | 1.28x | $24.5M | $19.2M | $530.6M |
+| 2006 | 2007 | $32.1M | 1.51x | $48.5M | $40.7M | $869.2M |
+| 2006 | 2008 | $66.4M | 3.88x | $257.9M | $108.9M | $925.0M |
+| 2006 | 2009 | $94.6M | 5.00x | $473.0M | $286.1M | $609.2M |
+| 2006 | 2010 | $103.9M | 4.72x | $490.7M | $433.7M | $381.9M |
+| 2006 | 2011 | $125.2M | 4.00x | $501.2M | $461.3M | $222.6M |
+| 2012 | 2012 | $392.5M | 1.00x | $392.5M | $392.5M | $124.4M |
+| 2012 | 2013 | $250.2M | 1.00x | $250.2M | $246.0M | $82.3M |
+| 2012 | 2014 | $219.4M | 1.00x | $219.4M | $228.6M | $55.5M |
+| 2012 | 2015 | $178.0M | 1.00x | $178.0M | $194.3M | $38.0M |
+| 2012 | 2016 | $142.7M | 1.22x | $174.5M | $163.3M | $25.5M |
+| 2012 | 2017 | $123.0M | 1.00x | $123.0M | $154.2M | $17.2M |
+| 2019 | 2019 | $134.1M | 0.41x | $54.6M | $134.1M | $8.2M |
+
+**The overlay was faster than refitting, but not fast enough.** At the end of 2008 it covered 28% of the coming loss against 12% for a refitted model, and at the end of 2009 78% against 47%. At the end of 2007, before the worst losses, it covered only 6%. In 2010 and 2011 it overshot by more than refitting did.
+
+**What gave warning.** The liquidation rate was already off at the freeze date. Loss per liquidation fired once in 2007Q1 and then in every quarter from 2007Q4; the LTV range fired from 2007Q4. The default count, the usual measure, fired only in 2008Q4.
+
+**One trigger is useless as designed.** Macro PSI fired in 21 of 21 quarters of the calm period, so it cannot tell a crisis from a normal year. All loans in a state share one macro value, which makes its PSI large in any year.
+
+**In calm years the overlay did little harm and no good.** It left a reserve that was already too high almost unchanged. The default trigger looks only for too many defaults, so it cannot release a reserve.
+
+For COVID, only the freeze date can be scored, because later five-year outcomes are not complete. There the overlay cut the reserve to $54.6M, still 6.7 times the outcome.
+
 ## 8. Stress test
 
 The book is every loan active at 2025Q4: 329,904 loans, $77.6bn. The Fed's 2026 scenarios run from 2026Q1 to 2029Q1. National paths are mapped to states with a beta: the slope of the state's four-quarter change on the national one, on history to 2025Q4.

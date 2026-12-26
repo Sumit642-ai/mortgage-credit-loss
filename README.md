@@ -7,9 +7,14 @@ its reserves with what those exact loans went on to lose.
 **The answer is no, and mostly not because the economy was a surprise.** Even when given the true path of house
 prices and unemployment, the model missed most of the loss, because loss per default behaved like nothing in its history.
 
-[Model document](docs/model_document.pdf) | [Validation report](docs/validation_report.pdf)
+**[Live dashboard](https://mortgage-credit-loss.streamlit.app/)** | [Model document](docs/model_document.pdf) | [Validation report](docs/validation_report.pdf)
+
+**Refitting every year did not save it.** The reserve stayed far below the coming losses until the crisis had passed its worst,
+then stayed far above them. A simple early-warning overlay reacted faster, but still too late for 2007.
 
 ![From reserve to actual loss](docs/figures/gap.png)
+
+![Reserve and loss by freeze year](docs/figures/walkforward.png)
 
 ## Headline results
 
@@ -41,6 +46,40 @@ Book: 316,812 sampled loans, $57.6bn balance. Trained on 16,325,448 loan-quarter
 | **Actual** | 15,468 | 4.88% | $8.2M | 0.014% |
 
 Gap (actual minus R2): -$126.0M, of which forecast error -$38.2M (30%) and model error -$87.8M (70%). Model error splits into defaults $136.5M and loss given default -$224.3M.
+
+### Every year from 2004 to 2019
+
+The same model, refitted at each year-end and compared with the next five years of losses.
+
+| Frozen at end of | Reserve | Actual loss | Reserve / actual |
+|---|---:|---:|---:|
+| 2004 | $7.5M | $71.6M | 0.10x |
+| 2005 | $13.8M | $211.3M | 0.07x |
+| 2006 | $19.2M | $530.6M | 0.04x |
+| 2007 | $40.7M | $869.2M | 0.05x |
+| 2008 | $108.9M | $925.0M | 0.12x |
+| 2009 | $286.1M | $609.2M | 0.47x |
+| 2010 | $433.7M | $381.9M | 1.14x |
+| 2011 | $461.3M | $222.6M | 2.07x |
+| 2012 | $392.5M | $124.4M | 3.16x |
+| 2013 | $246.0M | $82.3M | 2.99x |
+| 2014 | $228.6M | $55.5M | 4.12x |
+| 2015 | $194.3M | $38.0M | 5.11x |
+| 2016 | $163.3M | $25.5M | 6.42x |
+| 2017 | $154.2M | $17.2M | 8.94x |
+| 2018 | $130.0M | $11.5M | 11.29x |
+| 2019 | $134.1M | $8.2M | 16.45x |
+
+### Early-warning overlay on the model frozen in 2006
+
+| At end of | Frozen model | With overlay | Refitted model | Actual loss |
+|---|---:|---:|---:|---:|
+| 2006 | $19.2M | $24.5M | $19.2M | $530.6M |
+| 2007 | $32.1M | $48.5M | $40.7M | $869.2M |
+| 2008 | $66.4M | $257.9M | $108.9M | $925.0M |
+| 2009 | $94.6M | $473.0M | $286.1M | $609.2M |
+| 2010 | $103.9M | $490.7M | $433.7M | $381.9M |
+| 2011 | $125.2M | $501.2M | $461.3M | $222.6M |
 
 ### Reserves
 
@@ -89,6 +128,8 @@ py -3.13 -m venv .venv
 .venv\Scripts\python scripts/download_macro.py      # FRED series and Fed scenarios
 .venv\Scripts\python scripts/build_panel.py         # loans -> DQ gate -> loan-quarter panel
 .venv\Scripts\python scripts/run_backtests.py       # Tests A and B
+.venv\Scripts\python scripts/run_walkforward.py     # every year-end 2004-2019, about 30 minutes
+.venv\Scripts\python scripts/run_overlay.py         # early-warning triggers and overlay
 .venv\Scripts\python scripts/run_validation.py      # out-of-time AUC, calibration, PSI
 .venv\Scripts\python scripts/run_reserves.py        # CECL and IFRS 9
 .venv\Scripts\python scripts/run_stress.py          # Fed scenarios
